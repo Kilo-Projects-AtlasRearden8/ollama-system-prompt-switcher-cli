@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-switcher"
+version = "0.1.0"
+description = "Store, switch, and version system prompts for local LLMs via OpenAI-compatible endpoints (default Ollama)."
+requires-python = ">=3.9"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["ollama", "llm", "prompts", "cli", "local-ai"]
+
+[project.scripts]
+prompt-switcher = "prompt_switcher.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["prompt_switcher*"]
