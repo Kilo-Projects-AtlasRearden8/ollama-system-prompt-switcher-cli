@@ -51,6 +51,19 @@ def test_list_show_switch_current(tmp_path, monkeypatch, capsys):
     assert capsys.readouterr().out.strip() == "b"
 
 
+def test_list_marks_current_in_output(tmp_path, monkeypatch, capsys):
+    store = _install_store(tmp_path, monkeypatch)
+    store.add("a", "alpha")
+    store.add("b", "beta")
+    store.switch("a")
+
+    assert cli.main(["list"]) == 0
+    out = capsys.readouterr().out
+    assert "a" in out and "b" in out
+    # the current prompt is marked with a trailing " *"
+    assert "a *" in out
+
+
 def test_versions(tmp_path, monkeypatch, capsys):
     store = _install_store(tmp_path, monkeypatch)
     store.add("p", "one")

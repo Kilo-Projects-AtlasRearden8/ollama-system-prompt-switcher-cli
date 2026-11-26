@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+build/
+dist/
+*.swp
+*.swo
+.DS_Store
